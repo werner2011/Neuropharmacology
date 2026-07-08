@@ -1,0 +1,2 @@
+formula,molecular_weight,exact_molecular_weight,logp_rdkit,molar_refractivity,TPSA,HBD,HBA,rotatable_bonds,heavy_atoms,rings,aromatic_rings,fraction_csp3,QED
+C15H10Cl2N2O2,321.163,320.01193292,3.1013000000000015,83.17950000000002,61.69,2,3,1,21,3,2,0.06666666666666667,0.8476978945833689

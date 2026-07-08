@@ -38,7 +38,7 @@ def get_atoms_from_smarts(mol: Chem.Mol, smarts: str) -> list[int]:
     atom_indices.sort() 
     return atom_indices 
 
-def get_bonds(mol:Chem.Mol, atom_indices: list[int])-> list[int]: 
+def get_bonds_from_atoms(mol:Chem.Mol, atom_indices: list[int])-> list[int]: 
     bond_indices = [] 
     for bond in mol.GetBonds(): 
         first_atom = bond.GetBeginAtomIdx() 

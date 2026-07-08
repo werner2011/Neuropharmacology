@@ -11,7 +11,7 @@ def mol_smiles(smiles: str)-> Chem.Mol:
 def read_smi(path: str | Path) -> tuple[str, str, Chem.Mol]: 
     """Read a simple .smi file""" 
     path = Path(path) 
-    line = path.read_text(encoding="utf-08").strip() 
+    line = path.read_text(encoding="utf-8").strip() 
     if not line: 
         raise ValueError(f"Empty .smi file {path}") 
     
