@@ -1,2 +1,0 @@
-molecular_weight,logp,hbd,hba,rules,violations
-321.163,3.1013000000000015,2,3,"{'MW<=500': True, 'LogP': True, 'HBD': True, 'HBA': True}",0
