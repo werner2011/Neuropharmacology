@@ -7,6 +7,7 @@ from rdkit.Chem import AllChem, Descriptors, Draw, Crippen, Lipinski, QED, rdMol
 from rdkit.ML.Cluster import Butina 
 from rdkit.Chem.Scaffolds import MurckoScaffold 
 PROJECT_DIR = Path(__file__).resolve().parent.parent 
+FIGURES_DIR = PROJECT_DIR / 'results' / 'figures'
 DATA_FILE = PROJECT_DIR / 'data' / 'benzadiazepines.csv' 
 
 def load_benzadiazepines(csv_file: Path): 
@@ -71,3 +72,110 @@ def Tanimoto_matrix(fingerprints):
 
     return matrix 
 
+BUTINA_CUTOFF = 0.40 
+def cluster_molecules(fingerprints, cutoff=BUTINA_CUTOFF): 
+    """
+    Grupuje cząsteczki używając klastrowania Butiny 
+    """
+    n = len(fingerprints) 
+    distances = [] 
+
+    for i in range(1,n): 
+        similarities = DataStructs.BulkTanimotoSimilarity(fingerprints[i], fingerprints[:i]) 
+        distances.extend(1.0 - similarity for similarity in similarities) 
+
+    clusters = Butina.ClusterData(distances, nPts=n, distThresh=cutoff, isDistData=True) 
+    cluster_ids = np.zeros(n, dtype=int) 
+
+    for cluster_id, cluster in enumerate(clusters, start=1):
+        for molecule_index in cluster: 
+            cluster_ids[molecule_index] = cluster_id 
+
+    return cluster_ids, clusters 
+
+def get_scaffold(mol: Chem.Mol) -> str:
+    """
+    Returns the Bemis-Murcko scaffold as SMILES.
+    """
+    scaffold = MurckoScaffold.GetScaffoldForMol(mol)
+    return Chem.MolToSmiles(scaffold)
+
+def plot_molecule_grid(df: pd.DataFrame):
+    """
+    Creates a grid showing all analysed molecules.
+    """
+    image = Draw.MolsToGridImage(
+        df["mol"].tolist(),
+        legends=df["name"].tolist(),
+        molsPerRow=4,
+        subImgSize=(300, 250),
+    )
+    output_file = FIGURES_DIR / "molecule_grid.png"
+    image.save(output_file)
+    print(f"Saved: {output_file}")
+
+
+def plot_similarity_matrix(similarity_matrix, names,):
+    """
+    Creates heatmap of Tanimoto similarity.
+    """
+    fig, ax = plt.subplots(figsize=(9, 8))
+    image = ax.imshow(
+        similarity_matrix,
+        vmin=0,
+        vmax=1,
+    )
+
+    ax.set_xticks(range(len(names)))
+    ax.set_yticks(range(len(names)))
+
+    ax.set_xticklabels(
+        names,
+        rotation=90,
+    )
+
+    ax.set_yticklabels(names)
+    ax.set_title("Morgan fingerprint similarity")
+
+    colorbar = fig.colorbar(image,ax=ax,)
+
+    colorbar.set_label("Tanimoto similarity" )
+
+    plt.tight_layout()
+    output_file = (FIGURES_DIR/ "tanimoto_similarity.png")
+
+    plt.savefig(output_file,dpi=300,bbox_inches="tight",)
+    plt.close()
+    print(f"Saved: {output_file}")
+
+
+def plot_logp_tpsa(df: pd.DataFrame):
+    """
+    Simple physicochemical chemical-space plot.
+    """
+    fig, ax = plt.subplots(figsize=(8, 6))
+    ax.scatter(df["LogP_RDKit"],df["TPSA_RDKit"],)
+
+    for _, row in df.iterrows():
+        ax.annotate(
+            row["name"],
+            (
+                row["LogP_RDKit"],
+                row["TPSA_RDKit"],
+            ),
+            xytext=(5, 5),
+            textcoords="offset points",
+        )
+
+    ax.set_xlabel("LogP")
+    ax.set_ylabel("TPSA [Å²]")
+
+    ax.set_title("Physicochemical space of benzodiazepines")
+    plt.tight_layout()
+    output_file = ( FIGURES_DIR/ "logp_vs_tpsa.png")
+    plt.savefig(output_file,dpi=300,bbox_inches="tight",)
+    plt.close()
+    print(f"Saved: {output_file}")
+
+def main() ->None: 
+    
