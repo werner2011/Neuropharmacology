@@ -8,12 +8,13 @@ from rdkit.ML.Cluster import Butina
 from rdkit.Chem.Scaffolds import MurckoScaffold 
 PROJECT_DIR = Path(__file__).resolve().parent.parent 
 FIGURES_DIR = PROJECT_DIR / 'results' / 'figures'
+RESULTS_DIR = PROJECT_DIR / 'results'
 DATA_FILE = PROJECT_DIR / 'data' / 'benzadiazepines.csv' 
 
 def load_benzadiazepines(csv_file: Path): 
     df = pd.read_csv(csv_file) 
     df['mol'] = df['SMILES'].apply(Chem.MolFromSmiles)  
-    invalid = df['mol'] 
+    invalid = df['mol'].isna() 
     if invalid.any(): 
         print('Niepoprawny SMILES')
         print(df.loc[invalid, ['name', 'SMILES']]) 
@@ -23,7 +24,7 @@ def load_benzadiazepines(csv_file: Path):
 
     return df 
 
-def descriptors(mol:Chem.Mol) -> dict: 
+def calculate_descriptors(mol:Chem.Mol) -> dict: 
     """Obliczenie deskryptorów 2D""" 
     return {
         "MW_RDKit": Descriptors.MolWt(mol),
@@ -177,5 +178,85 @@ def plot_logp_tpsa(df: pd.DataFrame):
     plt.close()
     print(f"Saved: {output_file}")
 
-def main() ->None: 
-    
+def main(): 
+    df = load_benzadiazepines(DATA_FILE)
+    descriptor_records = [calculate_descriptors(mol) for mol in df["mol"]]
+    descriptor_df = pd.DataFrame(descriptor_records)
+    df = pd.concat(
+        [
+            df.reset_index(drop=True),
+            descriptor_df,
+        ],
+        axis=1,
+    )
+    fingerprints = calculate_fingerprints(df["mol"])
+    similarity_matrix = Tanimoto_matrix(fingerprints)
+
+    names = df["name"].tolist()
+    similarity_df = pd.DataFrame(similarity_matrix,index=names,columns=names,)
+
+    cluster_ids, clusters = cluster_molecules(fingerprints)
+    df["cluster"] = cluster_ids
+
+    df["murcko_scaffold"] = df["mol"].apply(get_scaffold)
+
+    output_columns = [
+        "cid",
+        "name",
+        "formula",
+        "SMILES",
+        "canonical_smiles",
+        "MW_RDKit",
+        "ExactMW",
+        "LogP_RDKit",
+        "TPSA_RDKit",
+        "HBD_RDKit",
+        "HBA_RDKit",
+        "RotatableBonds_RDKit",
+        "HeavyAtoms",
+        "Heteroatoms",
+        "Rings",
+        "AromaticRings",
+        "FractionCSP3",
+        "QED",
+        "cluster",
+        "murcko_scaffold",
+    ]
+
+    results_file = (RESULTS_DIR/ "benzodiazepines_2d_analysis.csv")
+    df[output_columns].to_csv(results_file,index=False,)
+
+    similarity_file = (RESULTS_DIR/ "tanimoto_similarity.csv")
+
+    similarity_df.to_csv(similarity_file)
+
+    plot_molecule_grid(df)
+    plot_similarity_matrix(similarity_matrix, names) 
+    plot_logp_tpsa(df)
+
+    print("\nClusters:")
+
+    for cluster_id, cluster in enumerate(
+        clusters,
+        start=1,
+    ):
+
+        cluster_names = [
+            names[index]
+            for index in cluster
+        ]
+
+        print(
+            f"Cluster {cluster_id}: "
+            f"{', '.join(cluster_names)}"
+        )
+
+    print("\nResults saved:")
+    print(results_file)
+    print(similarity_file)
+
+    print("\nAnalysis finished.")
+
+
+if __name__ == "__main__":
+    main()
