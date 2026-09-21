@@ -1,20 +1,36 @@
 # Cheminformatics analysis of benzodiazepines
 
-## Benzodiazepines 
-Benzodiazepines are a class of psychoactive compounds characterized by a chemical core composed of fused benzene and diazepine rings. Clinically used benzodiazepines exhibit anxiolytic, sedative, hypnotic, anticonvulsant and muscle-relaxant effects.
+## Benzodiazepines
 
-Their principal molecular targets are GABA<sub>A</sub>  receptors ligand-gated ion channels responsible for a major component of fast inhibitory neurotransmission in the central nervous system.
+Benzodiazepines are a class of psychoactive compounds characterized by a
+chemical core composed of fused benzene and diazepine rings. Clinically used
+benzodiazepines exhibit anxiolytic, sedative, hypnotic, anticonvulsant, and
+muscle-relaxant effects.
 
-Classical therapeutic benzodiazepines act primarily as positive allosteric modulators of benzodiazepine-sensitive GABA<sub>A</sub> receptors. Rather than activating
-the receptor in the absence of GABA, they bind to an allosteric recognition site and enhance the receptor response to GABA.
+Their principal molecular targets are GABA<sub>A</sub> receptors, ligand-gated
+ion channels responsible for a major component of fast inhibitory
+neurotransmission in the central nervous system.
 
-GABA binding promotes opening of the receptor-associated chloride channel. Benzodiazepine modulation therefore enhances GABA-ergic inhibitory signaling and reduces neuronal excitability.
+Classical therapeutic benzodiazepines act primarily as positive allosteric
+modulators of benzodiazepine-sensitive GABA<sub>A</sub> receptors. Rather than
+activating the receptor in the absence of GABA, they bind to an allosteric
+recognition site and enhance the receptor response to GABA.
 
-![Chemical_structure](data/chemical_structure.png)
+GABA binding promotes opening of the receptor-associated chloride channel.
+Benzodiazepine modulation therefore enhances GABAergic inhibitory signaling
+and reduces neuronal excitability.
 
-![Compounds](results/figures/molecule_grid.png) 
+![Chemical structure](data/chemical_structure.png)
+
+### Analysed compounds
+
+![Analysed compounds](results/figures/molecule_grid.png)
+
+---
 
 ## Molecular descriptors
+
+Selected physicochemical molecular descriptors were calculated using RDKit.
 
 | Compound | LogP | TPSA [Å²] | QED |
 |---|---:|---:|---:|
@@ -29,19 +45,31 @@ GABA binding promotes opening of the receptor-associated chloride channel. Benzo
 | flurazepam | 4.00 | 35.91 | 0.751 |
 | midazolam | **4.32** | **30.18** | 0.655 |
 
-## Physicochemical space 
+LogP describes estimated lipophilicity, TPSA describes topological polar
+surface area, and QED is a heuristic measure of drug-likeness.
+
+The complete descriptor table is available in:
+
+[benzodiazepines_2d_analysis.csv](results/benzodiazepines_2d_analysis.csv)
+
+---
+
+## Physicochemical space
 
 ### LogP
 
-The partition coefficient can be written as:
+The partition coefficient describes the distribution of the neutral form of a
+compound between a non-polar phase and water.
+
+It can be written as:
 
 $$
 P =
 \frac{[X]_{\mathrm{octanol}}}
-    {[X]_{\mathrm{water}}}
+     {[X]_{\mathrm{water}}}
 $$
 
-and LogP is defined as:
+LogP is defined as:
 
 $$
 \mathrm{LogP}
@@ -55,10 +83,10 @@ $$
 \right)
 $$
 
-Higher LogP values therefore indicate a stronger preference of the neutral
-molecule for a non-polar environment.
+Higher LogP values indicate a stronger predicted preference of the neutral
+molecule for a non-polar environment relative to water.
 
-Within the analysed dataset, midazolam has the highest calculated value:
+Within the analysed dataset, midazolam has the highest calculated LogP:
 
 $$
 \mathrm{LogP}_{\mathrm{midazolam}} = 4.32
@@ -70,7 +98,7 @@ $$
 \mathrm{LogP}_{\mathrm{chlordiazepoxide}} = 1.85
 $$
 
-Thus, according to the calculated descriptor:
+Therefore:
 
 $$
 \mathrm{LogP}_{\mathrm{midazolam}}
@@ -80,9 +108,12 @@ $$
 
 LogP values were estimated using the RDKit Crippen model.
 
+---
+
 ### TPSA
 
-TPSA (Topological Polar Surface Area) describes the topological contribution of polar atoms, primarily nitrogen and oxygen, to the molecular surface.
+TPSA (Topological Polar Surface Area) describes the topological contribution
+of polar atoms, primarily nitrogen and oxygen, to the molecular surface.
 
 Nitrazepam and clonazepam have the highest TPSA values in the analysed set:
 
@@ -102,7 +133,8 @@ $$
 30.18\ \mathrm{\AA^2}
 $$
 
-The LogP–TPSA plot therefore compares two different molecular properties:
+The LogP–TPSA plot therefore compares two different physicochemical
+properties:
 
 $$
 \text{lipophilicity}
@@ -112,7 +144,8 @@ $$
 
 ![LogP vs TPSA for benzodiazepines](results/figures/logp_vs_tpsa.png)
 
-An interesting example is the oxazepam–lorazepam pair:
+An interesting example is the oxazepam–lorazepam pair. Both compounds have
+the same calculated TPSA:
 
 $$
 \mathrm{TPSA}_{\mathrm{oxazepam}}
@@ -140,7 +173,7 @@ $$
 \mathrm{LogP}_{\mathrm{oxazepam}}
 $$
 
-despite essentially identical calculated TPSA values.
+despite their identical calculated TPSA values.
 
 A similar relationship is observed for nitrazepam and clonazepam:
 
@@ -150,7 +183,7 @@ $$
 \mathrm{TPSA}_{\mathrm{clonazepam}}
 $$
 
-but
+but:
 
 $$
 \mathrm{LogP}_{\mathrm{clonazepam}}
@@ -158,40 +191,74 @@ $$
 \mathrm{LogP}_{\mathrm{nitrazepam}}
 $$
 
---- 
+These examples illustrate that structurally related compounds can retain
+similar polarity while differing in lipophilicity.
 
-### Morgan fingerprints
+---
 
-Molecular structures were represented using Morgan fingerprints with a radius
-of 2 and a fingerprint size of 2048 bits.
+## Morgan fingerprints
 
-Morgan fingerprints encode local atomic environments into a binary
-representation that can be compared quantitatively between molecules.
+Molecular structures were represented using Morgan fingerprints.
 
 In this analysis:
 
 - radius = 2
 - fingerprint size = 2048 bits
 
+Morgan fingerprints encode local atomic environments into a binary molecular
+representation. This allows structural features of different molecules to be
+compared quantitatively.
 
-## Tanimoto Similarity 
+The analysis can therefore be represented as:
+
+$$
+\text{molecular structure}
+\longrightarrow
+\text{Morgan fingerprint}
+\longrightarrow
+\text{structural similarity}
+$$
+
+---
+
+## Tanimoto similarity
+
 Pairwise structural similarity between Morgan fingerprints was calculated
 using the Tanimoto coefficient:
 
 $$
-T(A,B)=\frac{c}{a+b-c}
+T(A,B)
+=
+\frac{c}
+     {a+b-c}
 $$
 
 where:
 
-- \(a\) is the number of active fingerprint bits in molecule A,
-- \(b\) is the number of active fingerprint bits in molecule B,
-- \(c\) is the number of active bits shared by both molecules.
+- $a$ is the number of active fingerprint bits in molecule A,
+- $b$ is the number of active fingerprint bits in molecule B,
+- $c$ is the number of active bits shared by both molecules.
 
-The coefficient ranges from 0 to 1.
+The coefficient satisfies:
 
-- `T = 1` — identical fingerprint representations,
-- values closer to `0` — fewer shared structural features.
+$$
+0 \leq T(A,B) \leq 1
+$$
+
+A fingerprint compared with itself gives:
+
+$$
+T(A,A)=1
+$$
+
+The Tanimoto coefficient is also symmetric:
+
+$$
+T(A,B)=T(B,A)
+$$
+
+Therefore, the diagonal of the similarity matrix is equal to 1 and the matrix
+is symmetric.
 
 The complete similarity matrix is available here:
 
@@ -210,4 +277,19 @@ The complete similarity matrix is available here:
 | diazepam | alprazolam | 0.580 |
 | flurazepam | midazolam | 0.508 |
 
-The strongest similarity is observed between lorazepam and oxazepam, followed by clonazepam and nitrazepam.
+The strongest structural similarity is observed between lorazepam and
+oxazepam:
+
+$$
+T(\mathrm{lorazepam},\mathrm{oxazepam}) = 0.750
+$$
+
+followed by clonazepam and nitrazepam:
+
+$$
+T(\mathrm{clonazepam},\mathrm{nitrazepam}) = 0.729
+$$
+
+A Tanimoto similarity of 0.750 should not be interpreted as the molecules
+being "75% identical". The value describes similarity between their selected
+Morgan fingerprint representations.
