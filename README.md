@@ -14,7 +14,7 @@ GABA binding promotes opening of the receptor-associated chloride channel. Benzo
 
 ![Compounds](results/figures/molecule_grid.png) 
 
-## Benzodiazepine's descriptors
+## Molecular descriptors
 
 | Compound | LogP | TPSA [Å²] | QED |
 |---|---:|---:|---:|
@@ -76,6 +76,8 @@ $$
 >
 \mathrm{LogP}_{\mathrm{chlordiazepoxide}}
 $$
+
+LogP values were estimated using the RDKit Crippen model.
 
 ### TPSA
 
@@ -154,6 +156,21 @@ $$
 >
 \mathrm{LogP}_{\mathrm{nitrazepam}}
 $$
+
+--- 
+
+### Morgan fingerprints
+
+Molecular structures were represented using Morgan fingerprints with a radius
+of 2 and a fingerprint size of 2048 bits.
+
+Morgan fingerprints encode local atomic environments into a binary
+representation that can be compared quantitatively between molecules.
+
+In this analysis:
+
+- radius = 2
+- fingerprint size = 2048 bits
 
 
 ## Tanimoto Similarity 
