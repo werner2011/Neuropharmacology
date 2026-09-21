@@ -2,6 +2,11 @@
 
 Cheminformatics analysis of benzodiazepine's: 
 
+# Benzodiazepines 
+Benzodiazepines are a structural class of compounds that are used as hypnotics, anxiety disorders, insomnia, and seizures. Their chemical structure is formed by the fusion of  benzene ring and a diazepine ring.
+
+![Chemical_structure](data/chemical_structure.png)
+
 ![Compounds](results/figures/molecule_grid.png) 
 
 # Benzodiazepine's descriptors
