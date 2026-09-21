@@ -1,15 +1,20 @@
-# Neuropharmacology
+# Cheminformatics analysis of benzodiazepines
 
-Cheminformatics analysis of benzodiazepine's: 
+## Benzodiazepines 
+Benzodiazepines are a class of psychoactive compounds characterized by a chemical core composed of fused benzene and diazepine rings. Clinically used benzodiazepines exhibit anxiolytic, sedative, hypnotic, anticonvulsant and muscle-relaxant effects.
 
-# Benzodiazepines 
-Benzodiazepines are a structural class of compounds that are used as hypnotics, anxiety disorders, insomnia, and seizures. Their chemical structure is formed by the fusion of  benzene ring and a diazepine ring.
+Their principal molecular targets are GABA<sub>A</sub>  receptors ligand-gated ion channels responsible for a major component of fast inhibitory neurotransmission in the central nervous system.
+
+Classical therapeutic benzodiazepines act primarily as positive allosteric modulators of benzodiazepine-sensitive GABA<sub>A</sub> receptors. Rather than activating
+the receptor in the absence of GABA, they bind to an allosteric recognition site and enhance the receptor response to GABA.
+
+GABA binding promotes opening of the receptor-associated chloride channel. Benzodiazepine modulation therefore enhances GABA-ergic inhibitory signaling and reduces neuronal excitability.
 
 ![Chemical_structure](data/chemical_structure.png)
 
 ![Compounds](results/figures/molecule_grid.png) 
 
-# Benzodiazepine's descriptors
+## Benzodiazepine's descriptors
 
 | Compound | LogP | TPSA [Å²] | QED |
 |---|---:|---:|---:|
@@ -24,12 +29,167 @@ Benzodiazepines are a structural class of compounds that are used as hypnotics, 
 | flurazepam | 4.00 | 35.91 | 0.751 |
 | midazolam | **4.32** | **30.18** | 0.655 |
 
+## Physicochemical space 
 
+### LogP
+
+The partition coefficient can be written as:
+
+$$
+P =
+\frac{[X]_{\mathrm{octanol}}}
+     {[X]_{\mathrm{water}}}
+$$
+
+and LogP is defined as:
+
+$$
+\mathrm{LogP} =
+\log_{10}(P)
+=
+\log_{10}
+\left(
+\frac{[X]_{\mathrm{octanol}}}
+     {[X]_{\mathrm{water}}}
+\right)
+$$
+
+Higher LogP values therefore indicate a stronger preference of the neutral
+molecule for a non-polar environment.
+
+Within the analysed dataset, midazolam has the highest calculated value:
+
+$$
+\mathrm{LogP}_{\mathrm{midazolam}} = 4.32
+$$
+
+whereas chlordiazepoxide has the lowest:
+
+$$
+\mathrm{LogP}_{\mathrm{chlordiazepoxide}} = 1.85
+$$
+
+Thus, according to the calculated descriptor:
+
+$$
+\mathrm{LogP}_{\mathrm{midazolam}}
+>
+\mathrm{LogP}_{\mathrm{chlordiazepoxide}}
+$$
+
+### TPSA
+
+TPSA (Topological Polar Surface Area) describes the topological contribution of polar atoms, primarily nitrogen and oxygen, to the molecular surface.
+
+Nitrazepam and clonazepam have the highest TPSA values in the analysed set:
+
+$$
+\mathrm{TPSA}_{\mathrm{nitrazepam}}
+=
+\mathrm{TPSA}_{\mathrm{clonazepam}}
+=
+84.60\ \mathrm{\AA^2}
+$$
+
+Midazolam has the lowest calculated TPSA:
+
+$$
+\mathrm{TPSA}_{\mathrm{midazolam}}
+=
+30.18\ \mathrm{\AA^2}
+$$
+
+The LogP–TPSA plot therefore compares two different molecular properties:
+
+$$
+\text{lipophilicity}
+\quad \text{vs.} \quad
+\text{polarity}
+$$
 
 ![LogP vs TPSA for benzodiazepines](results/figures/logp_vs_tpsa.png)
 
-# Tanimoto Similarity 
-[Tanimoto_similarity_benzodiazepines](results/tanimoto_similarity.csv)
+An interesting example is the oxazepam–lorazepam pair:
 
-# Heatmap Tanimoto Similarity 
-![Heatmap_Tanimoto](results/figures/tanimoto_similarity.png)
+$$
+\mathrm{TPSA}_{\mathrm{oxazepam}}
+=
+\mathrm{TPSA}_{\mathrm{lorazepam}}
+=
+61.69\ \mathrm{\AA^2}
+$$
+
+while their LogP values differ:
+
+$$
+\mathrm{LogP}_{\mathrm{oxazepam}} = 2.45
+$$
+
+$$
+\mathrm{LogP}_{\mathrm{lorazepam}} = 3.10
+$$
+
+Therefore:
+
+$$
+\mathrm{LogP}_{\mathrm{lorazepam}}
+>
+\mathrm{LogP}_{\mathrm{oxazepam}}
+$$
+
+despite essentially identical calculated TPSA values.
+
+A similar relationship is observed for nitrazepam and clonazepam:
+
+$$
+\mathrm{TPSA}_{\mathrm{nitrazepam}}
+=
+\mathrm{TPSA}_{\mathrm{clonazepam}}
+$$
+
+but
+
+$$
+\mathrm{LogP}_{\mathrm{clonazepam}}
+>
+\mathrm{LogP}_{\mathrm{nitrazepam}}
+$$
+
+
+## Tanimoto Similarity 
+Pairwise structural similarity between Morgan fingerprints was calculated
+using the Tanimoto coefficient:
+
+$$
+T(A,B)=\frac{c}{a+b-c}
+$$
+
+where:
+
+- \(a\) is the number of active fingerprint bits in molecule A,
+- \(b\) is the number of active fingerprint bits in molecule B,
+- \(c\) is the number of active bits shared by both molecules.
+
+The coefficient ranges from 0 to 1.
+
+- `T = 1` — identical fingerprint representations,
+- values closer to `0` — fewer shared structural features.
+
+The complete similarity matrix is available here:
+
+[Tanimoto similarity matrix](results/tanimoto_similarity.csv)
+
+![Tanimoto similarity heatmap](results/figures/tanimoto_similarity.png)
+
+### Highest structural similarities
+
+| Compound A | Compound B | Tanimoto |
+|---|---|---:|
+| lorazepam | oxazepam | **0.750** |
+| clonazepam | nitrazepam | **0.729** |
+| diazepam | temazepam | 0.592 |
+| oxazepam | temazepam | 0.592 |
+| diazepam | alprazolam | 0.580 |
+| flurazepam | midazolam | 0.508 |
+
+The strongest similarity is observed between lorazepam and oxazepam, followed by clonazepam and nitrazepam.

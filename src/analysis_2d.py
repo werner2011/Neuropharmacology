@@ -4,8 +4,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt 
 from rdkit import Chem, DataStructs, ML
 from rdkit.Chem import AllChem, Descriptors, Draw, Crippen, Lipinski, QED, rdMolDescriptors , rdFingerprintGenerator
-from rdkit.ML.Cluster import Butina 
-from rdkit.Chem.Scaffolds import MurckoScaffold 
 PROJECT_DIR = Path(__file__).resolve().parent.parent 
 FIGURES_DIR = PROJECT_DIR / 'results' / 'figures'
 RESULTS_DIR = PROJECT_DIR / 'results'
