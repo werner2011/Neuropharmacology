@@ -44,7 +44,7 @@ $$
 and LogP is defined as:
 
 $$
-\mathrm{LogP} 
+\mathrm{LogP}
 =
 \log_{10}(P)
 =
