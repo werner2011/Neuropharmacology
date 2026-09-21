@@ -73,34 +73,6 @@ def Tanimoto_matrix(fingerprints):
 
     return matrix 
 
-BUTINA_CUTOFF = 0.40 
-def cluster_molecules(fingerprints, cutoff=BUTINA_CUTOFF): 
-    """
-    Grupuje cząsteczki używając klastrowania Butiny 
-    """
-    n = len(fingerprints) 
-    distances = [] 
-
-    for i in range(1,n): 
-        similarities = DataStructs.BulkTanimotoSimilarity(fingerprints[i], fingerprints[:i]) 
-        distances.extend(1.0 - similarity for similarity in similarities) 
-
-    clusters = Butina.ClusterData(distances, nPts=n, distThresh=cutoff, isDistData=True) 
-    cluster_ids = np.zeros(n, dtype=int) 
-
-    for cluster_id, cluster in enumerate(clusters, start=1):
-        for molecule_index in cluster: 
-            cluster_ids[molecule_index] = cluster_id 
-
-    return cluster_ids, clusters 
-
-def get_scaffold(mol: Chem.Mol) -> str:
-    """
-    Returns the Bemis-Murcko scaffold as SMILES.
-    """
-    scaffold = MurckoScaffold.GetScaffoldForMol(mol)
-    return Chem.MolToSmiles(scaffold)
-
 def plot_molecule_grid(df: pd.DataFrame):
     """
     Creates a grid showing all analysed molecules.
@@ -195,11 +167,6 @@ def main():
     names = df["name"].tolist()
     similarity_df = pd.DataFrame(similarity_matrix,index=names,columns=names,)
 
-    cluster_ids, clusters = cluster_molecules(fingerprints)
-    df["cluster"] = cluster_ids
-
-    df["murcko_scaffold"] = df["mol"].apply(get_scaffold)
-
     output_columns = [
         "cid",
         "name",
@@ -219,8 +186,6 @@ def main():
         "AromaticRings",
         "FractionCSP3",
         "QED",
-        "cluster",
-        "murcko_scaffold",
     ]
 
     results_file = (RESULTS_DIR/ "benzodiazepines_2d_analysis.csv")
@@ -234,28 +199,9 @@ def main():
     plot_similarity_matrix(similarity_matrix, names) 
     plot_logp_tpsa(df)
 
-    print("\nClusters:")
-
-    for cluster_id, cluster in enumerate(
-        clusters,
-        start=1,
-    ):
-
-        cluster_names = [
-            names[index]
-            for index in cluster
-        ]
-
-        print(
-            f"Cluster {cluster_id}: "
-            f"{', '.join(cluster_names)}"
-        )
-
     print("\nResults saved:")
     print(results_file)
     print(similarity_file)
-
-    print("\nAnalysis finished.")
 
 
 if __name__ == "__main__":
