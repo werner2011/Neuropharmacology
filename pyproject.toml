@@ -1,12 +1,32 @@
 [project]
-name = "lorazepam-rdkit"
-version = "0.1.0"
-description = "RDKit analysis of lorazepam and benzodiazepines"
+name = "neuropharmacology"
+version = "0.2.0"
+description = "Computational analysis of pharmaceutical compounds"
 requires-python = ">=3.10"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+dependencies = [
+    "rdkit",
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "requests",
+    "scikit-learn",
+    "py3Dmol"
+]
 
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+[project.optional-dependencies]
+quantum = [
+    "tblite",
+    "ase"
+]
+
+dft = [
+    "pyscf"
+]
+
+dev = [
+    "pytest",
+    "ruff"
+]

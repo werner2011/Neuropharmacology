@@ -63,11 +63,11 @@ compound between a non-polar phase and water.
 
 It can be written as:
 
-$$
+```math
 P =
 \frac{[X]_{\mathrm{octanol}}}
      {[X]_{\mathrm{water}}}
-$$
+```
 
 LogP is defined as:
 
